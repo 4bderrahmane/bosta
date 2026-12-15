@@ -59,14 +59,23 @@ export async function openSecret(
     identity: string,
     ciphertext: Uint8Array,
 ): Promise<Secret> {
-    if (ciphertext.length > MAX_CIPHERTEXT) throw new Error("Oversized transfer");
+    if (ciphertext.length > MAX_CIPHERTEXT) {
+        throw new Error("Oversized transfer");
+    }
+
     const decrypter = new Decrypter();
     decrypter.addIdentity(identity);
+
     const data = await decrypter.decrypt(ciphertext);
     const end = data.subarray(0, maxHeader).indexOf(10);
-    if (end < 0) throw new Error("Missing header");
+
+    if (end < 0) {
+        throw new Error("Missing header");
+    }
+
     const meta = JSON.parse(decoder.decode(data.subarray(0, end)));
     const bytes = data.subarray(end + 1);
+
     validSize(bytes);
     if (meta?.version === 1) {
         if (meta.kind === "text")
