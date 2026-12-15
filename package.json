@@ -1,0 +1,38 @@
+{
+  "name": "bosta",
+  "version": "1.0.0",
+  "description": "",
+  "scripts": {
+    "dev": "node scripts/with-mongo.mjs npm run dev:services",
+    "dev:services": "concurrently -k \"npm run dev -w @bosta/server\" \"npm run dev -w @bosta/client\"",
+    "check": "tsc --noEmit",
+    "build": "npm run check && npm run build -w @bosta/client",
+    "start": "node server/src/main.ts",
+    "test": "node scripts/with-mongo.mjs vitest run --exclude 'e2e/**'",
+    "test:e2e": "npm run build && node scripts/with-mongo.mjs playwright test"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "module",
+  "workspaces": [
+    "packages/crypto",
+    "server",
+    "client"
+  ],
+  "private": true,
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "@playwright/test": "1.66.0",
+    "@types/node": "^26.6.12",
+    "concurrently": "^10.1.0",
+    "eslint": "^10.17.0",
+    "prettier": "^3.10.2",
+    "typescript": "^6.0.3",
+    "typescript-eslint": "^8.75.0",
+    "vitest": "^5.1.2"
+  },
+  "engines": {
+    "node": ">=24.12.0"
+  }
+}

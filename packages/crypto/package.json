@@ -1,0 +1,26 @@
+{
+  "name": "@bosta/crypto",
+  "version": "1.0.0",
+  "description": "",
+  "directories": {
+    "test": "test"
+  },
+  "scripts": {
+    "test": "vitest run"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "module",
+  "private": true,
+  "dependencies": {
+    "@noble/curves": "^2.5.0",
+    "@noble/hashes": "^2.5.0",
+    "@noble/post-quantum": "^0.8.0",
+    "@scure/base": "^2.5.1",
+    "age-encryption": "0.3.1",
+    "cbor-x": "^1.6.9",
+    "hash-wasm": "^4.13.0"
+  },
+  "exports": "./src/index.ts"
+}
